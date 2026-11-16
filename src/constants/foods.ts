@@ -1,16 +1,16 @@
 export const foods = [
 {
     id: 1,
-    name: "Burguer Simples",
+    name: "Cachorro Quente ",
     price: 15.00,
-    emoji: "🍔",
+    emoji: "🌭",
 },
 
 {
     id: 2,
-    name: "Pizza",
+    name: "Cachorro Vegano",
     price: 20.00,
-    emoji: "🍕",
+    emoji: "🌱",
 },
 
 {
