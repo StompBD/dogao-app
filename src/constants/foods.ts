@@ -5,6 +5,7 @@ export const foods = [
     price: 15.00,
     category: "Tradicional",
     emoji: "🌭",
+    image: require("../../assets/foods/classico.png"),
 },
 
 {
@@ -13,6 +14,7 @@ export const foods = [
     price: 17.00,
     category: "Especial",
     emoji: "🌱",
+    image: require("../../assets/foods/vegano.png"),
 },
 
 {
@@ -21,6 +23,7 @@ export const foods = [
     price: 22.00,
     category: "Especial",
     emoji: "🌭",
+    image: require("../../assets/foods/completo.png"),
 },
 
 {
@@ -29,6 +32,7 @@ export const foods = [
     price: 18.00,
     category: "Tradicional",
     emoji: "🌭",
+    image: require("../../assets/foods/frango.png"),
 },
 {
     id: 5,
@@ -36,6 +40,7 @@ export const foods = [
     price: 8.00,
     category: "Bebidas",
     emoji: "🥤",
+    image: require("../../assets/foods/refrigerante.png"),
 },
 {
     id: 6,
@@ -43,5 +48,6 @@ export const foods = [
     price: 8.00,
     category: "Bebidas",
     emoji: "🥤",
+    image: require("../../assets/foods/suco.png"),
 },
 ]

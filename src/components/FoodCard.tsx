@@ -2,12 +2,14 @@ import{
     Text,
     TouchableOpacity,
     View,
+    Image,
 } from "react-native";
 
 type FoodCardProps = {
     name: string;
     price: number;
     emoji: string;
+    image: any;
     onAdd: () => void;
 };
 
@@ -15,13 +17,19 @@ export default function FoodCard({
     name, 
     price, 
     emoji,
+    image,
     onAdd,
 }: FoodCardProps){
     return(
     <View className = "mb-5 w-[48%] p-4 border border-orange-100 bg-white rounded-2xl flex-shrink-0">
-        <Text className = "text-center text-6xl">
-            {emoji}
-        </Text>
+        <Image 
+         source = {image}
+         style ={{
+            width: "100%",
+            height: 140,
+            resizeMode: "cover",
+            alignSelf: "center"
+         }}/>
 
         <Text className = "mt-3 text-lg font-bold text-center text-[#211C19]">
             {name}

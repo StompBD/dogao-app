@@ -3,6 +3,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  TextInput,
 } from "react-native";
 import FoodCard from "../components/FoodCard";
 import { foods } from "../constants/foods";
@@ -11,6 +12,8 @@ import {useState} from "react";
 export default function HomeScreen() {
   const [cart, setCart] = useState<any[]>([]);
   const [categoria, setCategoria] = useState("todos");{/* Armazena a categoria selecionada */}
+  const [pesquisa, setPesquisa] = useState("");
+
 
   {/** Função para adicionar um item ao carrinho mostrando quantidade e preço*/}
   function addToCart(food: any) {
@@ -44,8 +47,17 @@ export default function HomeScreen() {
   }  
 
   {/* Filtra os alimentos com base na categoria selecionada */}
-  const alimentosFiltrados = foods.filter((food) => 
-    categoria === "todos" || food.category === categoria);
+  
+  const alimentosFiltrados = foods.filter((food) => {
+    const correspondeCategoria =
+      categoria === "todos" || food.category === categoria;
+
+    const correspondePesquisa =
+      food.name.toLowerCase().includes(pesquisa.toLowerCase());
+
+    return correspondeCategoria && correspondePesquisa;
+    });
+
 
   return (
     <ScrollView  
@@ -75,27 +87,24 @@ export default function HomeScreen() {
         </View>
 
       </View>
-      {/*Container contendo oferta especial e botão para pedir*/}
-      <View className = "rounded-3xl bg-[#211C19] p-6">
-        <Text className = "text-sm font-bold text-orange-400">
-          🔥 OFERTA ESPECIAL
+      
+      {/* Barra de pesquisa */}
+      <View className="mt-4 mb-5 flex-row items-center rounded-2xl border border-orange-200 bg-white px-4 py-3">
+
+        <Text className="mr-3 text-xl">
+          🔍
         </Text>
 
-        <Text className = "mt-2 text-3xl font-bold text-white">
-          Dogão + Bebida 🌭
-        </Text>
-
-        <Text className = "mt-2 text-base text-gray-300">
-          Uma combinação deliciosa para matar sua fome!
-        </Text>
-
-        <TouchableOpacity className = "mt-5 self-start rounded-xl bg-orange-500 px-5 py-3">
-          <Text className = "font-bold text-white">
-            Peça agora!!!
-          </Text>
-        </TouchableOpacity>
+        <TextInput
+          className="flex-1 text-base text-[#211C19]"
+          placeholder="Pesquisar no cardápio..."
+          placeholderTextColor="#9CA3AF"
+          value={pesquisa}
+          onChangeText={setPesquisa}
+        />
 
       </View>
+
 
       <Text className = "mt-4 mb-8 text-2xl font-bold text-[#211C19]">
         Nosso Cardápio
@@ -156,6 +165,7 @@ export default function HomeScreen() {
             name={food.name}
             price={food.price}
             emoji={food.emoji}
+            image={food.image}
             onAdd={() => addToCart(food)}
           />
           ))}
