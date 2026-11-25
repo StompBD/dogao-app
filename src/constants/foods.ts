@@ -2,7 +2,7 @@ export const foods = [
 {
     id: 1,
     name: "Cachorro Quente Classico",
-    price: 15.00,
+    price: 10.00,
     category: "Tradicional",
     emoji: "🌭",
     image: require("../../assets/foods/classico.png"),
@@ -11,7 +11,7 @@ export const foods = [
 {
     id: 2,
     name: "Cachorro Quente Vegano",
-    price: 17.00,
+    price: 12.00,
     category: "Especial",
     emoji: "🌱",
     image: require("../../assets/foods/vegano.png"),
@@ -20,7 +20,7 @@ export const foods = [
 {
     id: 3,
     name: "Cachorro Quente Completo",
-    price: 22.00,
+    price: 18.00,
     category: "Especial",
     emoji: "🌭",
     image: require("../../assets/foods/completo.png"),
@@ -29,7 +29,7 @@ export const foods = [
 {
     id: 4,
     name: "Cachorro Quente com Frango",
-    price: 18.00,
+    price: 15.00,
     category: "Tradicional",
     emoji: "🌭",
     image: require("../../assets/foods/frango.png"),
@@ -37,17 +37,17 @@ export const foods = [
 {
     id: 5,
     name: "Suco Natural",
-    price: 8.00,
+    price: 4.00,
     category: "Bebidas",
     emoji: "🥤",
-    image: require("../../assets/foods/refrigerante.png"),
+    image: require("../../assets/foods/suco.png"),
 },
 {
     id: 6,
     name: "Refrigerante",
-    price: 8.00,
+    price: 4.00,
     category: "Bebidas",
     emoji: "🥤",
-    image: require("../../assets/foods/suco.png"),
+    image: require("../../assets/foods/refrigerante.png"),
 },
 ]

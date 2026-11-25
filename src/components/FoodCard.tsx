@@ -26,7 +26,7 @@ export default function FoodCard({
          source = {image}
          style ={{
             width: "100%",
-            height: 140,
+            height: 120,
             resizeMode: "cover",
             alignSelf: "center"
          }}/>
